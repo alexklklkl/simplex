@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Алексей приглашает в SimpleX Chat</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef6f4;
+      --border: #d8dee8;
+      --text: #18202f;
+      --muted: #536174;
+      --accent: #0f766e;
+      --accent-2: #1d4ed8;
+      --button: #18202f;
+      --button-text: #ffffff;
+      --code: #edf1f7;
+      --shadow: 0 16px 48px rgba(24, 32, 47, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121621;
+        --surface: #1a2030;
+        --surface-2: #172923;
+        --border: #30384a;
+        --text: #f4f7fb;
+        --muted: #b7c0d0;
+        --accent: #5eead4;
+        --accent-2: #93c5fd;
+        --button: #f4f7fb;
+        --button-text: #121621;
+        --code: #111827;
+        --shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(15, 118, 110, 0.1), transparent 360px),
+        linear-gradient(90deg, rgba(29, 78, 216, 0.08), transparent 50%),
+        var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 20px);
+    }
+
+    .quick-contact,
+    .step,
+    .note {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .quick-contact {
+      padding: 18px;
+    }
+
+    .quick-contact img,
+    .qr img {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto;
+      border: 10px solid #ffffff;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .quick-contact p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    a.button,
+    button {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--button);
+      color: var(--button-text);
+      font: inherit;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    a.secondary,
+    button.secondary {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      counter-reset: step;
+      margin-top: 24px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px;
+      counter-increment: step;
+    }
+
+    .step::before {
+      content: counter(step);
+      display: inline-grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 850;
+    }
+
+    .step h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .step p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .step ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    a {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    code {
+      display: block;
+      overflow-wrap: anywhere;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--code);
+      color: var(--text);
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .qr {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .qr strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .qr span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .subsection {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subsection h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 18px;
+      color: var(--muted);
+    }
+
+    .note strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--button);
+      color: var(--button-text);
+      font-weight: 750;
+      transition: 160ms ease;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 24px, 980px);
+        padding: 30px 0;
+      }
+
+      .hero,
+      .step,
+      .qr {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        gap: 12px;
+        padding: 18px;
+      }
+
+      .quick-contact {
+        order: -1;
+      }
+
+      .actions a,
+      .actions button {
+        flex: 1 1 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">SimpleX Chat</p>
+        <h1 id="title">Алексей приглашает друзей в SimpleX</h1>
+        <p class="lead">SimpleX - это мессенджер без логина, номера телефона и общей базы пользователей, и главное - работает без VPN. Установите приложение, настройте серверы Алексея, а потом добавьте его по ссылке или QR-коду ниже.</p>
+        <div class="actions">
+          <a class="button" href="#servers">Настроить серверы</a>
+          <a class="button" href="#contact">Добавить Алексея</a>
+          <a class="button secondary" href="#guide">Как пользоваться</a>
+        </div>
+      </div>
+
+      <aside class="quick-contact" aria-label="QR-код контакта Алексея">
+        <img src="data:image/png;base64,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" alt="QR-код для добавления Алексея в SimpleX">
+        <p>Для добавления контакта Алексей - сначала настройте серверы из шага 2, потом откройте SimpleX, нажмите "Новое сообщение" и выберите "Вставить ссылку / сканировать".</p>
+      </aside>
+    </section>
+
+    <section class="steps" aria-label="Пошаговая инструкция">
+      <article class="step">
+        <div>
+          <h2>Установить SimpleX Chat и создать профиль</h2>
+          <p>Скачайте приложение из официального магазина для вашего устройства. При первом запуске SimpleX попросит создать профиль: укажите имя, по которому вас узнают друзья, и при желании добавьте фотографию.</p>
+          <p><a href="https://apps.apple.com/us/app/simplex-chat/id1605771084">App Store</a> · <a href="https://play.google.com/store/apps/details?id=chat.simplex.app">Google Play</a> · <a href="https://app.simplex.chat">F-Droid</a> · <a href="https://github.com/simplex-chat/simplex-chat/releases/latest/download/simplex-aarch64.apk">APK для Android</a></p>
+          <ul>
+            <li>Номер телефона, почта и пароль не нужны.</li>
+            <li>Имя профиля можно изменить позже.</li>
+            <li>Если приложение попросит разрешение на уведомления, лучше разрешить, чтобы не пропускать сообщения и звонки.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step" id="servers">
+        <div>
+          <h2>Настроить серверы Алексея</h2>
+          <p>Это ключевой шаг <strong>до добавления любых контактов</strong>, включая Алексея. Сервер сообщений нужен для чатов, а файловый сервер - для фото, видео и документов.</p>
+          <ul>
+            <li>Откройте <strong>Меню -> Настройки -> Сеть и серверы -> Ваши серверы -> Добавить сервер</strong>.</li>
+            <li>Добавьте сервер <strong>SMP</strong> для сообщений: отсканируйте QR-код ниже или скопируйте адрес вручную.</li>
+            <li>Добавьте сервер <strong>XFTP</strong> для файлов: отсканируйте второй QR-код или скопируйте адрес вручную.</li>
+            <li>Для каждого сервера нажмите <strong>Тестировать сервер</strong> и включите <strong>Использовать для новых соединений</strong>.</li>
+            <li>Только после этого добавляйте контакты и создавайте группы.</li>
+          </ul>
+
+          <div class="subsection">
+            <h3>Message server - SMP</h3>
+            <p>Используется для сообщений, личных чатов и групп.</p>
+            <code id="smp-server">smp://5q99Zyka7g_f-AfGkRjQci3q09bKgvxJNHxGB5RJ0PQ=@smp.ios-scanner.bond:5233</code>
+            <div class="actions">
+              <button type="button" class="secondary" data-copy-target="smp-server">Скопировать SMP</button>
+            </div>
+            <div class="qr">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAAEMElEQVR4nO1cbW6jQAy1DVJ+BikH6FHgZqs9Um8AR8kBVgo/KxF5ZXtmSLqLJpCkbcDvxxToPIWPJ4+/ABmWoaOFRABn5kDZGVNwZg6UnTEFZ+ZA2RlTcGYOlJ0xBWfmQNkZU3DmGu8QBpSAWJ0RoC8BOj0ku7IF0MdZzTef7RLQIpbAmTfeoZoFJwBu+5242WeTCrdQMP5iZmyg0EnRCfd7mwNtjNlH+1KfxPBUaUJfxsHsVfna1zkftICzbSY2+0EGZqhPBQPsBzFGsr497TdvB82Yew1nPu8OlZ8PdNVJ17KSuwqQ6yMCw374Z54/lSxoY8w9M7eyUR8xrmVikfCNGbESiyTuEfPwE852PmgBx+DMHEr709laVegwYH3ccRjeywF0ED/7kun3NgfalIZ4PNC9fSBDr8c+kLuqgLjLL3yd5Mxn54caHXpNA+0Y8U0c6zjH/GxDFSb7U8mDNsIES/lIDMatRGMhEJNckMRltThAOojLpFuWJWpf6zrJmU/WELd7kYoG8woRkmpIoM626Upk5hq6EbQtDQmCpTlp2jqEX2yiEStlSFtuh1amBLp/LYNobtJaprYJrMIRrJRuuYZWqQS6fy3jaF/iumU1tDYmjsJyZ+6R26H1KYHutkMcLY061tdONJifPTrbrqEVKoHuzjFWf4C7t5SEVvTlwFb66EvQlONjfpOcuc4c49lEg7CX3b6S4aAFfamXscgMJE99Rqjb17tOcubXxPac8kO2jHFICFkhLeWRfC27DbQRZnm50x8G1l6h+igFMts18wMsJbXL5e61rpOc+fz80GBBV8gsajQWPenLZPUYsPlTyYE2Zof6A0OHBUPXAEL9LrZnr//YMap7FP/7nWdLzvzZOUawCodF+brLqXwG0QRJLtL9odtA28sP8WVF7DIxDaF8FrPYrqE1KoEeFpexSkWG4PaAWp/ic4Tm/tDalEAPYXbp5bEQfp1j4+L+A/k37mKf/o8423mgmfNHODMLTiX7WGS9MkEQlzHd8v6hOaCNxfansIJZfTX4Phw78VVDqYnI/aE1KoEe0T/E4aWN1PZhcVnqcrTeRo/LVqoEun8tG4L1CUPsFWpNTSk77XHZWpVAD7JDLItXaqWOw9hO5Hnq9SqB7rZDhvQq4nWOURAD/AivdaxMCXQvs1ZdxGUMukqsT1/aZ0Cw0W82yILWyedl/N2gFSvhAd/9wPBqmbQJyRdAzBUy+WA89qDfnA9awDE484t6P0C6OxoE7TJD6TxD/WaDtX00hciJrRXEn0oetBFm+b+D0gFrQmJ5TRpqPpdQnw4AIiR+xeskZz6/5ipIRdbwSscQOxpjudXr9nNAW43L6jFJpEKSw6PCxtqsx2UrUwItZqJ/43xVz5OcmQHlJkzCmTlQdsYUnJkDZWdMwZk5UHbGFJyZw2vdob+pNF6+D0geAwAAAABJRU5ErkJggg==" alt="QR-код SMP сервера Алексея">
+              <div>
+                <strong>QR для SMP</strong>
+                <span>Сканируйте его в разделе добавления серверов SimpleX.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3>File server - XFTP</h3>
+            <p>Используется для файлов, изображений, видео и другого медиа.</p>
+            <code id="xftp-server">xftp://Uh5hzVX_CW6XPPXO6Pd2orxbm1Eyp0Fo1IigSt9af0k=@smp.ios-scanner.bond:5234</code>
+            <div class="actions">
+              <button type="button" class="secondary" data-copy-target="xftp-server">Скопировать XFTP</button>
+            </div>
+            <div class="qr">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAAEN0lEQVR4nO1cXW6rPBCdGZDymEp3AV0K2VnVJX07SJbSHYTHSqD5ND8G0ivk1EQ3rZnzQAL4qNQ5Gs8fRoYyXKiQCBDMHCg7Yg3BzIGyI9YQzBwoO2INwcyBsiPWEMwcKDtiDcGscYbQ0crJiHB5kWt6wNa+AfRp1OnJT1sCKmIJgnnnDHUsuKpyGsa3K4CeQseDjcATNDooOeExtznQzpj9ZF96RH43czMiv7+MCN2HGig3Sz/gab8PKuAYgplD+/VCdx5bBGgGvLxcGeHYiOH5xL+YMbc50E6Z/I4tMMsK1ulaJgfo25/5tPeDvjH2FsHMofXPo1ib3k8QjteUSsRmQLmrhmiZkIy5zYH2xbxowCWB2Nu1YXeAxPqYMTJ/aLSw7PlPWwAqISmCeZ8d4sWV4wAM/WhSYXGF/FRN1YyY2xxoV0z0kEytj1gaEdJZb/QHhssrszpKaq+e/rQloCKWIJhZsOJ81MNg7rRfk9tdyhRZumjBiLnNgXbChIVeAMQVMqlIPvHayA09eLZRZWYJydBQZUqgjRoCF4gnq3Uts2sGUZOnrRNCQ5UpgbZqCEQ0fupqcg1ddRlzY2SDww7VqATavpY18jEZHq2SqXuUljb3s81lCjtUnxJoIxNPx0+ECx7Y00BaqIeG8WTr24jMU9Es6vb1KmGjHQJZozwQs/J8Y16Qr2ARl1WtBHqMTw1zMK+SGlK9bA7O7EasZfUpgR7hU7NVWr+aoCE5RbaqeRNRxGW1KYE2Mpk/Dmw5aUlW8zk1M4Kc4klD/fCHdqCEIrBZFQnmxdKkjkbPMYIniYYpOIvYvlIl0GZmj8jnRZuQ2yGWa26gpK1RTj2p/Tv/z++DCjj7YkLKRIte1OMx98iTROyJo5QzslaQ8IcqVAJtZV5eBy/ZS2Wez9peLdZHRIMoTdVa1bdxz37aAlAJSRHMHNr0RZ0djb+aAbvrH9HKJ1rLUPdfK72NQyvd1qnZKOY2B9oJE+aqqiV/rHK2KJ/xIlMU9bJ6lUDFTEg56fklM+/4mJs9eNlYFPWySpVAxUyYCxnuWMNN/xAvAvzJsQ6fukIl0Gbmka3lFd/MGGk/9YhajOVzrxlIeWs63lGsXQkb7FBjC9oc5d/0D8FXRtQ6alMCFTNhyv4sUkOLEiykylmq6ke9rFIl0MP2/WBXTtquoePP6UV8zw9F/1DFSnjEvh+gmWjbOwYPHqEZtPBqjtJD/mYBqISkCOY/icvAFioLzub+oeb21cRYy+4G7ZV5eZ1a9K0EK22wN28JxVr2m37Pf8Bs/740ttx9oKoJ/D1q6bb2SkisZZUqgR6470d/YN1/SOzQgN0ZQA8qLuhYdgV52tNSMH94rQOmCoeno4eb181SWB956jtBO2Fi7HFe1e9JwcyAcgNWEcwcKDtiDcHMgbIj1hDMHCg7Yg3BzOF3zdD/XdI4DXCnMmsAAAAASUVORK5CYII=" alt="QR-код XFTP сервера Алексея">
+              <div>
+                <strong>QR для XFTP</strong>
+                <span>Добавьте его там же, где добавляли SMP, и включите для новых соединений.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" id="contact">
+        <div>
+          <h2>Добавить контакт Алексей</h2>
+          <p>Для добавления контакта Алексей - сначала настройте серверы из шага 2, потом откройте SimpleX, нажмите <strong>Новое сообщение</strong> и выберите <strong>Вставить ссылку / сканировать</strong>. Вставьте ссылку на контакт Алексея или отсканируйте QR-код, если рядом есть другое устройство.</p>
+          <code id="alex-contact">https://smp.ios-scanner.bond/a#Xz8BptMyLsCcZgjM4aiYWFzyfje9wAIOcZyGIEPjpgE?p=5233&amp;c=5q99Zyka7g_f-AfGkRjQci3q09bKgvxJNHxGB5RJ0PQ</code>
+          <div class="actions">
+            <button type="button" class="secondary" data-copy-target="alex-contact">Скопировать ссылку</button>
+          </div>
+          <div class="qr">
+            <img src="data:image/png;base64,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" alt="QR-код публичной ссылки Алексея">
+            <div>
+              <strong>QR-код контакта Алексея</strong>
+              <span>Используйте его через "Новое сообщение" -> "Вставить ссылку / сканировать", если можете открыть эту страницу на другом устройстве.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" id="guide">
+        <div>
+          <h2>Как пользоваться SimpleX</h2>
+          <p>Главная особенность SimpleX: у вас нет постоянного публичного логина вроде номера телефона, @username или ID. Каждый контакт подключается через отдельную ссылку, поэтому разные люди не видят, что они общаются с одним и тем же аккаунтом.</p>
+
+          <div class="subsection">
+            <h3>Вас пригласили в SimpleX</h3>
+            <ul>
+              <li>Сначала настройте серверы один раз, как в шаге 2. Это важно сделать до добавления контактов.</li>
+              <li>Если вам прислали публичную ссылку, откройте SimpleX, нажмите <strong>Новое сообщение</strong>, выберите <strong>Вставить ссылку / сканировать</strong> и вставьте ссылку.</li>
+              <li>Если вам прислали одноразовую ссылку, действуйте так же. После подключения эта ссылка больше не нужна.</li>
+              <li>Если вам показали QR-код, в том же разделе выберите сканирование и наведите камеру на QR-код.</li>
+              <li>После подтверждения появится обычный личный чат. В нем можно отправлять текст, голосовые сообщения, фото, видео и файлы.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h3>Вы хотите пригласить контакт</h3>
+            <ul>
+              <li><strong>Публичная ссылка</strong> подходит, если вы хотите дать постоянный адрес для связи: например, разместить его в профиле, на сайте или отправить нескольким людям. Она находится в <strong>Меню -> Ваш адрес SimpleX</strong>.</li>
+              <li><strong>Одноразовая ссылка</strong> лучше для приглашения одного конкретного человека. После подключения ее не нужно использовать повторно.</li>
+              <li>Чтобы создать одноразовое приглашение, откройте SimpleX, нажмите <strong>Новое сообщение</strong> и выберите одноразовую ссылку или QR-код для нового контакта.</li>
+              <li>Отправьте ссылку человеку любым удобным способом или покажите ему QR-код.</li>
+              <li>Когда человек примет приглашение, он появится в контактах, и с ним можно будет переписываться и звонить.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h3>Групповые чаты</h3>
+            <ul>
+              <li>Группу создает один из участников, после этого он приглашает остальных.</li>
+              <li>Участников можно добавлять через уже существующие контакты или приглашения.</li>
+              <li>Группы в SimpleX работают как обычные чаты: сообщения, файлы и медиа доступны участникам группы.</li>
+              <li>Если приглашение в группу не открывается, сначала добавьте отправителя в контакты и попросите прислать приглашение еще раз.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div>
+          <h2>Звонки</h2>
+          <p>Сейчас звонки в SimpleX требуют VPN. Чтобы пользоваться звонками без VPN, запросите у Алексея пароль и отдельную инструкцию.</p>
+          <ul>
+            <li>В личном чате с контактом можно начать аудио- или видеозвонок.</li>
+            <li>Для звонка у обоих участников должен быть интернет.</li>
+            <li>Откройте чат, нажмите кнопку звонка и разрешите приложению доступ к микрофону и камере, если телефон попросит.</li>
+            <li>Если звонок не проходит, попробуйте переключиться с Wi-Fi на мобильный интернет или наоборот.</li>
+            <li>Если звук не слышно, проверьте разрешение микрофона для SimpleX в настройках телефона.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="note" aria-label="Коротко о приватности">
+      <strong>Коротко:</strong> установите SimpleX, создайте профиль, настройте серверы Алексея, добавьте Алексея по ссылке или QR-коду и напишите первое сообщение. Для новых людей используйте публичный адрес или одноразовые приглашения уже после настройки серверов.
+    </section>
+
+    <footer>
+      Страница подготовлена для друзей Алексея, которые раньше не пользовались SimpleX.
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    const toast = document.querySelector(".toast");
+    let toastTimer;
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-1000px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 1600);
+    }
+
+    document.querySelectorAll("[data-copy-target]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        try {
+          await copyText(target.textContent.trim());
+          showToast("Ссылка скопирована");
+        } catch {
+          showToast("Не удалось скопировать");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

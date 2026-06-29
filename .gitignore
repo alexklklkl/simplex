@@ -1,0 +1,27 @@
+# Local environment
+.env
+.env.*
+.venv/
+.DS_Store
+
+# Server secrets and generated certificates
+smp_configs/
+xftp_configs/
+*.key
+*.crt
+*.csr
+*.srl
+*.pem
+*.pfx
+fingerprint
+
+# Runtime state and uploaded files
+smp_state/
+xftp_state/
+xftp_files/
+*.log
+*.log.*
+*.bak
+
+# TURN server credentials/configuration
+turnserver*.conf
